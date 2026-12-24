@@ -51,7 +51,11 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          title=$(awk '/^## 1\.0\.1 — Official Stable Release$/{ sub(/^## /, ""); print; exit }' CHANGELOG.md)
+          if [ "${GITHUB_REF_NAME}" != "1.0.1" ] || [ -z "$title" ]; then
+            title="${GITHUB_REF_NAME}"
+          fi
           gh release create "${GITHUB_REF_NAME}" \
-            --title "${GITHUB_REF_NAME}" \
+            --title "$title" \
             --notes-file NOTES.md \
             main.js manifest.json styles.css

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 — Official Stable Release
+
+- Oxill Forms is out of beta. This is the first official stable release.
+- Select multiple tags and options in succession without clicking the field again.
+- Thanks to @Skycheeck for contributing the suggestion picker improvement.
+
 ## 0.2.4 — 2026-10-13
 
 - Fixed the author-card heading alignment after switching it to Obsidian's
