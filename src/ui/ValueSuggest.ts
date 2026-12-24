@@ -27,12 +27,12 @@ export class ValueSuggest extends AbstractInputSuggest<SelectOption> {
             this.close();
 
             if (reopenAfterChoose) {
-                // Фокус остаётся в поле, поэтому сама подсказка не откроется:
-                // повторяем то, что делает пользователь руками (уйти и вернуться).
-                window.setTimeout(() => {
-                    textInputEl.blur();
-                    textInputEl.focus();
-                    textInputEl.dispatchEvent(new Event("input"));
+                // Обновляем подсказки после закрытия списка, если поле ещё активно.
+                const doc = textInputEl.ownerDocument;
+                const view = doc.defaultView;
+                view?.setTimeout(() => {
+                    if (!textInputEl.isConnected || doc.activeElement !== textInputEl) return;
+                    textInputEl.dispatchEvent(new view.Event("input"));
                 }, 0);
             }
         });
