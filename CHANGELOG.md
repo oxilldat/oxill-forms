@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- Forms with multiple tag fields now collect vault tags once per opening and apply each field's exclusion filter separately.
+
 ## 1.0.1 — Official Stable Release
 
 - Oxill Forms is out of beta. This is the first official stable release.

@@ -88,11 +88,13 @@ export class FormModal extends Modal {
         contentEl.addClass("oxf-modal");
         contentEl.createEl("h3", { text: this.form.title, cls: "oxf-title" });
 
+        let tags: SelectOption[] | undefined;
         for (const field of this.form.fields) {
             // Скрытое поле не рисуем вовсе, но значение из values сохраняем —
             // оно уйдёт в результат, для этого такие поля и нужны.
             if (field.hidden) continue;
-            this.renderField(contentEl, field);
+            if (field.input.type === "tag") tags ??= vaultTags(this.app);
+            this.renderField(contentEl, field, tags);
         }
         this.refreshVisibility();
 
@@ -163,7 +165,11 @@ export class FormModal extends Modal {
         return true;
     }
 
-    private renderField(container: HTMLElement, field: FieldDefinition): void {
+    private renderField(
+        container: HTMLElement,
+        field: FieldDefinition,
+        tags: SelectOption[] = [],
+    ): void {
         // Каждое поле живёт в своей обёртке: под ней место для ошибки, а
         // условие показа прячет обёртку целиком вместе с этой ошибкой.
         const wrap = container.createDiv({ cls: "oxf-field-wrap" });
@@ -301,7 +307,7 @@ export class FormModal extends Modal {
                 this.renderMultiValue(
                     setting,
                     field,
-                    excludeMatching(vaultTags(this.app), input.exclude),
+                    excludeMatching(tags, input.exclude),
                     true,
                     preset,
                 );
